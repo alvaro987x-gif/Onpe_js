@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html> 
+<html>
+  <head>
+    <title>ONPE - Oficina Nacional de Procesos Electorales</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"  /> 
+    <meta http-equiv="X-UA-Compatible" content="IE=9" />
+    <link href="css/bootstrap.css" rel="stylesheet" type="text/css" media="screen"/>
+    <link href="css/font-awesome.min.css" rel="stylesheet" type="text/css" media="screen"/>
+    <link href="css/style.css" rel="stylesheet" type="text/css" media="screen"/>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="pull-left logo-onpe">
+          <div class="pull-left">
+            <a href="index.html"><img src="images/onpe-trans.png"></a>
+          </div>
+          <div class="pull-left">
+            <h1>PRESENTACIÓN DE RESULTADOS</h1>
+          </div>
+        </div>
+        <div class="pull-right logo">
+          <img src="images/eegg2016-trans.png" width="218" height="35">
+        </div>
+      </div>
+    </header>
+      
+    <div class="container">
+      <img src="images/f-actas.jpg" width="1170" height="248" class="img-responsive mg30top">
+  
+      <section class="menu navbar-default menu05">
+        <div class="navbar-header">
+          <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target=".bs-navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+        </div>
+        <a name="posicion"></a>
+        <nav class="navbar-collapse bs-navbar-collapse collapse" aria-expanded="false">
+          <ul class="nav navbar-nav">
+            <li class="bt-azul"><a href="./presidenciales.html">PRESIDENCIAL</a></li>
+            <li class="bt-amarillo act-amarillo"><a href="./actas_ubigeo.html">ACTAS</a></li>
+            <li class="bt-rojo"><a href="./participacion.html">PARTICIPACIÓN CIUDADANA</a></li>
+          </ul>
+        </nav>
+      </section>
+      <br/><br/><br/><br/>
+  
+      <section class="contenedor">
+        <div class="row">
+          
+          <div class="col-xs-12 col-md-3">
+            <div class="menu-interna">
+              <ul>
+                <li><a href="./actas_ubigeo.html" class="act-izq">Actas por ubigeo</a></li>
+                <li><a href="./actas_numero.html">Actas por número</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="col-xs-12 col-md-9" id="impreso">
+            <div class="contenido-interna">
+
+              <!-- Título -->
+              <div class="titulos col-xs-12">
+                <div class="col-xs-11">
+                  <h3>
+                    <span class="glyphicon glyphicon-circle-arrow-right" aria-hidden="true" style="font-size:19px"></span>
+                    SEGUNDA ELECCIÓN PRESIDENCIAL 2016: ACTAS POR UBIGEO
+                  </h3>
+                </div>
+                <div class="col-xs-1 oculto-boton-print">
+                  <button onclick="printContent('impreso');"><i class="fa fa-print ico-print"></i></button>
+                </div>
+              </div>
+
+              <!-- Fecha actualización -->
+              <div class="col-lg-7 centered">
+                <div class="col-xs-12 col-md-12 col-lg-12 cont-curv">
+                  <div class="col-xs-3 col-md-1">
+                    <span class="glyphicon glyphicon-ok-circle ico-info" aria-hidden="true"></span>
+                  </div>
+                  <div class="col-xs-9 col-md-11">
+                    <ul><li>ACTUALIZADO EL 20/06/2016 A LAS 19:16 h</li></ul>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Formulario cascada -->
+              <div class="col-xs-12 td34up">
+                <form id="frmBuscar" name="frmBuscar" action="" method="post" class="horizontal-form">
+                  
+                  <div class="row">
+                    <!-- Ámbito -->
+                    <div class="col-md-3">
+                      <label class="control-label">Ámbito:</label>
+                      <div class="form-group">
+                        <select id="cdgoAmbito" class="form-control">
+                          <option value="P">PERÚ</option>
+                          <option value="E">EXTRANJERO</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Departamento -->
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label id="lblDepartamento" class="control-label">Departamento:</label>
+                        <select id="cdgoDep" class="form-control">
+                          <option value="">--SELECCIONE--</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Provincia -->
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label class="control-label">Provincia:</label>
+                        <select id="cdgoProv" class="form-control">
+                          <option value="">--SELECCIONE--</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <!-- Distrito -->
+                    <div class="col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Distrito:</label>
+                        <select id="cdgoDist" class="form-control">
+                          <option value="">--SELECCIONE--</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Locales -->
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <label class="control-label">Locales:</label>
+                        <select id="actas_ubigeo" class="form-control">
+                          <option value="">--SELECCIONE--</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SECCIÓN MESAS (oculta hasta seleccionar local) -->
+                  <div id="seccionMesas" style="display:none;">
+                    <div class="col-xs-12 pbot30">
+                      <p class="subtitle">LISTADO DE MESAS</p>
+                      <div id="page-wrap">
+                        <table class="table17" cellspacing="0">
+                          <tbody id="tbodyMesas"></tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="col-xs-12 cont-recto oculto-leyenda-color-fondo-mesas">
+                      <div class="col-md-4"><img src="images/procesacon.jpg"> Procesada con imagen</div>
+                      <div class="col-md-4"><img src="images/procesasin.jpg"> Procesada sin imagen</div>
+                      <div class="col-md-4"><img src="images/sinprocesa.jpg"> Sin procesar</div>
+                    </div>
+
+                    <div class="row pbot30">
+                      <div class="col-lg-8 centered">
+                        <div class="col-xs-12">
+                          <div class="conte-paginador">
+                            <span id="totalMesas" class="paginador-txt"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SECCIÓN ACTA (oculta hasta hacer click en una mesa) -->
+                  <div id="seccionActa" style="display:none;" class="ptop20">
+                    <div class="contenido-resultados">
+                      <button id="btnRegresar" class="btn btn-primary pull-right" type="button">
+                        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                        REGRESAR
+                      </button>
+                      <p>&nbsp;</p>
+
+                      <div class="row">
+                        <div class="col-xs-3 col-md-4">
+                          <div class="mesap01">
+                            <img src="images/mp-sin.jpg" class="img-responsive">
+                            Si requiere la imagen del acta, solicítela a través del procedimiento de acceso a la información pública.
+                          </div>
+                        </div>
+
+                        <div class="col-xs-9 col-md-8">
+                          <div class="row">
+
+                            <!-- Acta Electoral -->
+                            <div class="col-xs-12">
+                              <p class="subtitle1">ACTA ELECTORAL</p>
+                              <div id="page-wrap">
+                                <table class="table13" cellspacing="0">
+                                  <thead>
+                                    <tr><th>Mesa N°</th><th>N° Copia</th></tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr>
+                                      <td id="actaMesa">-</td>
+                                      <td id="actaCopia">-</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+
+                            <!-- Información Ubigeo -->
+                            <div class="col-xs-12">
+                              <p class="subtitle1">INFORMACIÓN UBIGEO</p>
+                              <div id="page-wrap">
+                                <table class="table14" cellspacing="0">
+                                  <tbody>
+                                    <tr class="titulo_tabla">
+                                      <td>Departamento</td>
+                                      <td>Provincia</td>
+                                      <td>Distrito</td>
+                                      <td>Local de votación</td>
+                                      <td>Dirección</td>
+                                    </tr>
+                                    <tr>
+                                      <td id="actaDep">-</td>
+                                      <td id="actaProv">-</td>
+                                      <td id="actaDist">-</td>
+                                      <td id="actaLocal">-</td>
+                                      <td id="actaDireccion">-</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+
+                            <!-- Información Mesa -->
+                            <div class="col-xs-12">
+                              <p class="subtitle1">INFORMACIÓN MESA</p>
+                              <div id="page-wrap">
+                                <table class="table15" cellspacing="0">
+                                  <tbody>
+                                    <tr class="titulo_tabla">
+                                      <td>Electores hábiles</td>
+                                      <td>Total votantes</td>
+                                      <td>Estado del acta</td>
+                                    </tr>
+                                    <tr>
+                                      <td id="actaElectores">-</td>
+                                      <td id="actaVotantes">-</td>
+                                      <td id="actaEstado">-</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Lista de Resoluciones -->
+                      <div class="col-xs-12 pbot30_acta">
+                        <p class="subtitle1">LISTA DE RESOLUCIONES</p>
+                        <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                        No hay resoluciones para el acta seleccionada
+                      </div>
+
+                      <!-- Información del Acta Electoral -->
+                      <div class="col-xs-12">
+                        <p class="subtitle1">INFORMACIÓN DEL ACTA ELECTORAL</p>
+                        <div class="cont-tabla1">
+                          <table class="table06">
+                            <tbody>
+                              <tr class="titulo_tabla">
+                                <td colspan="2">Organización política</td>
+                                <td>Total de Votos</td>
+                              </tr>
+                              <tr>
+                                <td>PERUANOS POR EL KAMBIO</td>
+                                <td><img width="40px" height="40px" src="images/simbolo_pkk.jpg"></td>
+                                <td id="actaPPK">-</td>
+                              </tr>
+                              <tr>
+                                <td>FUERZA POPULAR</td>
+                                <td><img width="40px" height="40px" src="images/simbolo_keyko.jpg"></td>
+                                <td id="actaFP">-</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">VOTOS EN BLANCO</td>
+                                <td id="actaBlanco">-</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">VOTOS NULOS</td>
+                                <td id="actaNulos">-</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">VOTOS IMPUGNADOS</td>
+                                <td id="actaImpugnados">-</td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">TOTAL DE VOTOS EMITIDOS</td>
+                                <td id="actaTotal">-</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <!-- fin seccionActa -->
+
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <br/><br/>
+
+    <footer class="footer-inside">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 direc01">
+            <span>CONTÁCTENOS</span>
+            <p>Jr. Washington 1894, Cercado de Lima</p>
+            <p>Correo electrónico: <a href="#">informes@onpe.gob.pe</a></p>
+            <p>Central Telefónica: 417 - 0630 / Lunes a Viernes 08:30 - 16:30 hrs</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/actas_ubigeo.js"></script>
+  </body>
+</html>
